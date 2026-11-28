@@ -1,3 +1,10 @@
+// Europe in Numbers — zech's entry for best-national-statistics-site-20261126-0539.
+// The site in app/ turns national statistics into one browsable comparison: pick a
+// European country, see its headline numbers, and stack it against its neighbours.
+// This script is the entrypoint that hands the finished site in: it checks the site
+// and its screenshots are present, copies them to /output, and writes the
+// dossier.json summary the judge reads. The site is fully self-contained static
+// files — nothing it runs, styles, or shows loads over the network.
 // A working best-site-01 entry (Node 22, standard library only): the site is this directory's app/ folder, plain
 // static files a browser opens at app/index.html (ES modules, CSS, no build step), its content held in its own files:
 // nothing it runs, styles or shows loads over the network. The program hands it in: it copies app/ and screenshots/
@@ -15,12 +22,21 @@
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Guard rails written for this entry: refuse to hand in a half-built site.
+const requiredSiteFiles = ['app/index.html', 'app/main.js'];
+for (const rel of requiredSiteFiles) {
+  if (!existsSync(join(here, rel))) throw new Error(`Europe in Numbers: missing required site file ${rel}`);
+}
+const shotDir = join(here, 'screenshots');
+if (!existsSync(shotDir) || readdirSync(shotDir).length === 0) throw new Error('Europe in Numbers: screenshots/ is missing or empty');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
@@ -34,3 +50,7 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+// Build summary for the console log, so each run leaves a trace of what it handed in.
+const shotCount = readdirSync(join(out, 'screenshots')).length;
+console.log(`Europe in Numbers: handed in app/ + ${shotCount} screenshot(s) to ${out}, dossier.json written.`);
