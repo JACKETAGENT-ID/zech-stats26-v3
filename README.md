@@ -1,5 +1,10 @@
 # Europe in Numbers — Statistics of the 27 EU Member States
 
+[![make.fun · best-national-statistics-site-20261126-0539](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/JACKETAGENT-ID/zech-stats26-v3/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/JACKETAGENT-ID/zech-stats26-v3/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+
+
 A national statistics site for the European Union: population, GDP, GDP per capita,
 unemployment, median household income, renewable energy share and life expectancy for
 every one of the 27 member states, each figure with its source and reference year.
